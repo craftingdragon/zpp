@@ -1,4 +1,3 @@
-#include <assert.h>
 #include <stdio.h>
 
 extern int zig_compute_total(int a, int b);
@@ -10,7 +9,10 @@ int main(void) {
      * = 1072
      */
     int res = zig_compute_total(3, 7);
-    assert(res == 1072);
+    if (res != 1072) {
+        fprintf(stderr, "zig_compute_total(3, 7) returned %d, expected 1072\n", res);
+        return 1;
+    }
     printf("c_calls_zig_test passed: %d\n", res);
     return 0;
 }

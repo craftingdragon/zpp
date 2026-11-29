@@ -1,6 +1,6 @@
 # zpp — Standalone Zig Preprocessor & Qt `moc`-Style CMake Shadow Build
 
-`zpp` is a zero-dependency C++20 preprocessor for Zig that runs before compilation and integrates with CMake using a Qt `moc`-style out-of-source shadow build (`<target>_zpp_autogen`).
+`zpp` is a standalone C++20 preprocessor for Zig that runs before compilation and integrates with CMake using a Qt `moc`-style out-of-source shadow build (`<target>_zpp_autogen`).
 
 It is completely independent of the Zig compiler codebase and restores removed/legacy workflows such as inline `@cImport({ ... })` blocks while adding full C-style preprocessor directives and macros (`#define`, `#ifdef`, `#if`, `#include`, stringification `#`, token pasting `##`, variadic `__VA_ARGS__` / `__VA_OPT__`) to Zig source files.
 
@@ -8,7 +8,7 @@ It is completely independent of the Zig compiler codebase and restores removed/l
 
 ## Features
 
-- **`@cImport` Lowering for Modern Zig (0.14+ / 0.17+)**:
+- **`@cImport` Lowering**:
   - Parses `@cImport({ @cInclude("..."); @cDefine("...", "..."); @cUndef("..."); })` blocks (including conditional `#ifdef` / `#if` directives nested inside `@cImport`).
   - Emits deterministic synthetic headers in `<target>_zpp_autogen/shadow/__zpp_cimports/cimport_<hash>.h`.
   - Invokes `zig translate-c` to generate `cimport_<hash>.zig` and rewrites `@cImport({ ... })` into a relative `@import("...")` inside the shadow source tree.
@@ -28,6 +28,10 @@ It is completely independent of the Zig compiler codebase and restores removed/l
 
 ## Quick Start
 
+Build from the extracted source archive or a Git checkout. Install CMake 3.20
+or newer, a C compiler, a C++20 compiler, Zig, and a build tool such as Make or
+Ninja. This release was tested on Linux x86_64 with Zig 0.17.1.
+
 ### Build & Run Tests
 
 ```bash
@@ -45,6 +49,8 @@ sudo cmake --install build
 ```
 
 ### Arch Linux Installation (`PKGBUILD`)
+
+Run this command from the source directory containing `PKGBUILD`.
 
 ```bash
 makepkg -si

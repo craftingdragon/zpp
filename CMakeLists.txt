@@ -18,6 +18,7 @@ target_compile_options(zpp_core PRIVATE -Wall -Wextra -Wpedantic)
 # Standalone zpp host executable (analogous to Qt's moc)
 add_executable(zpp src/main.cpp)
 target_link_libraries(zpp PRIVATE zpp_core)
+target_compile_definitions(zpp PRIVATE "ZPP_VERSION=\"${PROJECT_VERSION}\"")
 target_compile_options(zpp PRIVATE -Wall -Wextra -Wpedantic)
 add_executable(zpp::zpp ALIAS zpp)
 

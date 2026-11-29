@@ -114,7 +114,7 @@ int main(int argc, char** argv) {
                 return 0;
             }
             if (arg == "-v" || arg == "--version") {
-                std::cout << "zpp 0.1.0\n";
+                std::cout << "zpp " ZPP_VERSION "\n";
                 return 0;
             }
             if (arg == "-o" || arg == "--output") {
